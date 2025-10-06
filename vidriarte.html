@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VidriArte — Botellas con nueva vida</title>
+
+  <!-- Fuentes (Google Fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f5e8d6;
+      --paper: #efe0cc;
+      --accent: #3b2f2f;
+      --muted: #6b5a4a;
+      --card: #fffaf2;
+      --border: #e7dcc8;
+    }
+
+    /* Reset básico */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(0deg, var(--bg), var(--bg));
+      color: var(--accent);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Contenedor */
+    .container{max-width:1100px;margin:0 auto;padding:28px;}
+
+    /* Tipografía vintage */
+    h1,h2,h3{font-family:"Libre Baskerville", serif;color:var(--accent);margin:0 0 12px 0}
+    h1{font-size:36px;letter-spacing:0.6px}
+    h2{font-size:22px}
+    p{margin:0 0 12px 0;color:var(--muted)}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:64px;height:64px;background:var(--paper);border:3px solid var(--accent);
+      display:flex;align-items:center;justify-content:center;border-radius:8px;box-shadow:0 2px 0 rgba(0,0,0,0.03)
+    }
+    .brand h1{font-size:20px}
+    nav a{margin-left:18px;color:var(--accent);text-decoration:none;font-weight:600}
+    nav a:hover{text-decoration:underline}
+
+    /* Hero */
+    .hero{display:flex;gap:28px;align-items:center;margin-top:18px}
+    .hero-left{flex:1}
+    .hero-right{width:320px;display:flex;justify-content:center}
+    .hero-card{background:var(--paper);border:4px solid var(--accent);border-radius:12px;padding:18px;width:100%;display:flex;align-items:center;justify-content:center}
+    .hero-card img{max-width:100%;border-radius:8px}
+
+    .btn{
+      display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;
+    }
+    .btn-primary{background:var(--accent);color:var(--paper)}
+    .btn-outline{border:2px solid var(--accent);color:var(--accent);background:transparent}
+
+    /* Grid productos */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,0.03)}
+    .card img{width:100%;height:150px;object-fit:cover;border-radius:6px}
+
+    /* Secciones */
+    section{margin-top:28px}
+    .process ol{padding-left:20px}
+    .impact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+
+    /* Contacto */
+    form{display:grid;gap:10px}
+    input,textarea{padding:10px;border:1px solid var(--border);border-radius:6px;font-size:14px}
+    textarea{min-height:120px;resize:vertical}
+
+    /* Footer */
+    footer{margin-top:30px;padding:18px 0;border-top:1px dashed var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    small{color:var(--muted)}
+
+    /* Responsive menor pantalla */
+    @media (max-width:800px){
+      .hero{flex-direction:column-reverse}
+      .hero-right{width:100%}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- Icono botella SVG simple -->
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M9 2h6v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V2z" stroke="#3b2f2f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 6h10l-1.5 7A4.5 4.5 0 0 1 11 17.5V20H9v-2.5A4.5 4.5 0 0 1 6.5 13L7 6z" stroke="#3b2f2f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>VidriArte</h1>
+          <small>Botellas con nueva vida • Hechas a mano</small>
+        </div>
+      </div>
+
+      <nav aria-label="Menú principal">
+        <a href="#productos">Productos</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#impacto">Impacto</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-left">
+          <h2 id="hero-title">Emprendimiento sostenible — estilo antiguo y natural</h2>
+          <p>Reutilizamos botellas de vidrio vacías del barrio y las transformamos en frascos y envases decorativos para almacenar alimentos como arroz, cereales y menestras.</p>
+
+          <ul style="margin-top:12px;">
+            <li><strong>Reduce residuos:</strong> damos nueva vida al vidrio del barrio.</li>
+            <li><strong>Diseño artesanal:</strong> cada pieza es única, pintada a mano.</li>
+          </ul>
+
+          <div style="margin-top:14px;">
+            <a class="btn btn-primary" href="#productos">Ver productos</a>
+            <a class="btn btn-outline" href="#contacto" style="margin-left:8px">Solicitar presupuesto</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-card" role="img" aria-label="Botella decorada ejemplo">
+            <!-- Imagen ejemplo; reemplaza con tu foto si quieres -->
+            <img src="https://picsum.photos/seed/vidriarte/500/500" alt="Botella decorada - ejemplo">
+          </div>
+        </div>
+      </section>
+
+      <!-- Productos -->
+      <section id="productos" aria-labelledby="productos-title">
+        <h3 id="productos-title">Nuestros productos</h3>
+        <p>Frascos y botellas decoradas para guardar cereales, arroz, menestras y también floreros o detalles para el hogar.</p>
+
+        <div class="grid" aria-live="polite">
+          <!-- Tarjeta producto 1 -->
+          <article class="card">
+            <img src="https://picsum.photos/seed/product1/600/400" alt="Frasco rústico">
+            <h4 style="margin:10px 0 6px">Frasco rústico - Grande</h4>
+            <p style="margin-bottom:10px;color:var(--muted)">Perfecto para arroz. Pintura acrílica y sellador.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong>S/. 25</strong>
+              <button class="btn btn-primary" style="padding:6px 10px;font-size:13px">Comprar</button>
+            </div>
+          </article>
+
+          <!-- Tarjeta producto 2 -->
+          <article class="card">
+            <img src="https://picsum.photos/seed/product2/600/400" alt="Frasco mediano">
+            <h4 style="margin:10px 0 6px">Envase floral - Mediano</h4>
+            <p sty
